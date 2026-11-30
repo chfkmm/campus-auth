@@ -5,7 +5,7 @@
 > 校园网网页认证自动登录 / 掉线自动重连，跑在 **ImmortalWrt / OpenWrt** 路由器上。
 > 路由器认证一次，NAT 后面所有设备共享上网。
 
-针对 **Dr.COM（城市热点）4.x eportal** 接口：
+针对 **Dr.COM 4.x eportal** 接口：
 
 ```
 GET http://10.10.11.11:801/eportal/portal/login?callback=dr1003&login_method=1
@@ -16,7 +16,6 @@ GET http://10.10.11.11:801/eportal/portal/login?callback=dr1003&login_method=1
 - 纯 POSIX shell + `curl`（没有 curl 时回退 `uclient-fetch` / `wget`），不依赖 `od`、`fold`、`jq`
 - 开机自启、崩溃自动重拉（procd 服务）
 - 每次登录都重新探测出口 IP，DHCP 换 IP 也能跟上
-- 日志里永远不写密码
 
 协议细节见 [docs/PROTOCOL.md](docs/PROTOCOL.md)。
 
