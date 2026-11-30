@@ -1,5 +1,7 @@
 # campus-auth
 
+[![test](https://github.com/chfkmm/campus-auth/actions/workflows/test.yml/badge.svg)](https://github.com/chfkmm/campus-auth/actions/workflows/test.yml)
+
 > 校园网网页认证自动登录 / 掉线自动重连，跑在 **ImmortalWrt / OpenWrt** 路由器上。
 > 路由器认证一次，NAT 后面所有设备共享上网。
 
