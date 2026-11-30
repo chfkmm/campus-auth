@@ -1,0 +1,25 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 语法检查
+        run: |
+          sh -n files/usr/bin/campus-auth.sh
+          sh -n files/etc/init.d/campus-auth
+          sh -n install.sh
+          bash -n tools/selftest.sh
+          bash -n tools/loopcheck.sh
+
+      - name: 端到端自测（mock eportal 门户）
+        run: bash tools/selftest.sh
+
+      - name: 敏感信息检查
+        run: bash tools/check-secrets.sh
